@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Interest Calculator</title>
+
+    <style>
+        * {
+            font-size: 22px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to right, #f3e8ff, #ede9fe);
+            margin: 0;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            color: #6b21a8;
+            margin-bottom: 30px;
+        }
+
+        .fc {
+            width: 90%;
+            max-width: 550px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 20px;
+            background-color: white;
+            box-shadow: 0px 4px 15px rgba(168, 85, 247, 0.2);
+        }
+
+        input[type="number"] {
+            width: 90%;
+            padding: 12px;
+            border: 2px solid #d8b4fe;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: #a855f7;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background-color: #d8b4fe;
+            color: #4c1d95;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background-color: #a855f7;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        #msg {
+            margin-top: 30px;
+            color: #4c1d95;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Simple Interest Calculator</h1>
+
+    <div class="fc">
+        <form onsubmit="calculate()">
+
+            <input type="number" step="any" id="p" min="1"
+                   placeholder="Enter Principal Amount (₹)">
+            <br><br>
+
+            <input type="number" step="any" id="r" min="1"
+                   placeholder="Enter Rate of Interest (%)">
+            <br><br>
+
+            <input type="number" step="1" id="t" min="1"
+                   placeholder="Enter Time Period (Years)">
+            <br><br>
+
+            <input type="submit" value="Calculate" class="btn">
+            <input type="reset" value="Reset" class="btn">
+
+        </form>
+    </div>
+
+    <h2 id="msg"></h2>
+
+    <script>
+        function calculate() {
+            event.preventDefault();
+
+            let p = document.getElementById("p");
+            let r = document.getElementById("r");
+            let t = document.getElementById("t");
+            let msg = document.getElementById("msg");
+
+            if (p.value === "") {
+                alert("Please Enter Principal Amount");
+                p.focus();
+                return;
+            }
+
+            if (r.value === "") {
+                alert("Please Enter Rate of Interest");
+                r.focus();
+                return;
+            }
+
+            if (t.value === "") {
+                alert("Please Enter Time Period");
+                t.focus();
+                return;
+            }
+
+            let pa = parseFloat(p.value);
+            let ri = parseFloat(r.value);
+            let tp = parseFloat(t.value);
+
+            let si = (pa * ri * tp) / 100;
+            let total = pa + si;
+
+            msg.innerHTML =
+                `📈 Simple Interest: <span style="color:green;">₹${si.toFixed(2)}</span><br>
+                 💵 Total Amount: <span style="color:#a855f7;">₹${total.toFixed(2)}</span>`;
+        }
+    </script>
+
+</body>
+</html>
